@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import "./ResetPassword.css";
@@ -35,7 +35,7 @@ function ResetPassword() {
       setLoading(true);
 
       const response = await axios.post(
-        `https://medical-equipment-marketplace.onrender.com/api/auth/reset-password/${token}`,
+        `https://medical-equipment-backend-9uie.onrender.com/api/auth/reset-password/${token}`,
         {
           password,
         }
@@ -128,7 +128,7 @@ function ResetPassword() {
           to="/login"
           className="reset-login-link"
         >
-          ← Back to Login
+          ? Back to Login
         </Link>
 
       </div>

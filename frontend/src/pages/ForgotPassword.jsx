@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import "./ForgotPassword.css";
@@ -20,7 +20,7 @@ function ForgotPassword() {
 
     try {
       const response = await axios.post(
-        "https://medical-equipment-marketplace.onrender.com/api/auth/forgot-password",
+        "https://medical-equipment-backend-9uie.onrender.com/api/auth/forgot-password",
         { email }
       );
 
@@ -48,7 +48,7 @@ function ForgotPassword() {
       <div className="forgot-card">
 
         <Link to="/login" className="back-login">
-          ← Back to Login
+          ? Back to Login
         </Link>
 
         <div className="forgot-logo">
@@ -108,7 +108,7 @@ function ForgotPassword() {
             </p>
 
             <a href={resetUrl}>
-              Reset Your Password →
+              Reset Your Password ?
             </a>
 
           </div>
