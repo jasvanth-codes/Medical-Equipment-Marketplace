@@ -1,5 +1,4 @@
 ﻿const express = require("express");
-
 const router = express.Router();
 
 const {
@@ -7,12 +6,13 @@ const {
   getAllUsers,
 } = require("../controllers/adminController");
 
-// ADMIN DASHBOARD
-// GET /api/admin/dashboard
-router.get("/dashboard", getDashboard);
+const protect = require("../middleware/authMiddleware");
+const admin = require("../middleware/adminMiddleware");
 
-// MANAGE USERS
-// GET /api/admin/users
-router.get("/users", getAllUsers);
+// ADMIN DASHBOARD (Protected + Admin Only)
+router.get("/dashboard", protect, admin, getDashboard);
+
+// MANAGE USERS (Protected + Admin Only)
+router.get("/users", protect, admin, getAllUsers);
 
 module.exports = router;

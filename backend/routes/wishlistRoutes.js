@@ -1,5 +1,4 @@
-const express = require("express");
-
+﻿const express = require("express");
 const router = express.Router();
 
 const {
@@ -7,8 +6,9 @@ const {
   addWishlist,
 } = require("../controllers/wishlistController");
 
-router.get("/", getWishlist);
+const protect = require("../middleware/authMiddleware");
 
-router.post("/", addWishlist);
+router.get("/", protect, getWishlist);
+router.post("/", protect, addWishlist);
 
 module.exports = router;

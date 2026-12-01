@@ -1,5 +1,4 @@
-const express = require("express");
-
+﻿const express = require("express");
 const router = express.Router();
 
 const {
@@ -8,13 +7,10 @@ const {
   removeFromCart,
 } = require("../controllers/cartController");
 
-// Add item to cart
-router.post("/", addToCart);
+const protect = require("../middleware/authMiddleware");
 
-// Get all cart items
-router.get("/", getCart);
-
-// Remove item from cart
-router.delete("/:id", removeFromCart);
+router.post("/", protect, addToCart);
+router.get("/", protect, getCart);
+router.delete("/:id", protect, removeFromCart);
 
 module.exports = router;

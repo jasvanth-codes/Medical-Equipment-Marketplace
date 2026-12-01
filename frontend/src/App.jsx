@@ -24,63 +24,126 @@ import EditProduct from "./pages/EditProduct";
 import AdminUsers from "./pages/AdminUsers";
 import AdminOrders from "./pages/AdminOrders";
 
+import ProtectedRoute from "./components/ProtectedRoute";
+import AdminRoute from "./components/AdminRoute";
+
 function App() {
   return (
     <Routes>
-      {/* =========================
-          CUSTOMER ROUTES
-      ========================= */}
+      {/* PUBLIC ROUTES */}
       <Route path="/" element={<Home />} />
-
       <Route path="/products" element={<Products />} />
       <Route path="/products/:id" element={<ProductDetails />} />
 
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password/:token" element={<ResetPassword />} />
 
       <Route path="/cart" element={<Cart />} />
       <Route path="/wishlist" element={<Wishlist />} />
-      <Route path="/profile" element={<Profile />} />
 
-      <Route path="/checkout" element={<Checkout />} />
-      <Route path="/order-success" element={<OrderSuccess />} />
-
-      <Route path="/orders" element={<Orders />} />
-
-      {/* IMPORTANT:
-          /orders/:id = FULL ORDER DETAILS
-      */}
-      <Route path="/orders/:id" element={<OrderDetails />} />
-
-      {/* IMPORTANT:
-          /orders/:id/track = ORDER TRACKING
-      */}
-      <Route path="/orders/:id/track" element={<TrackOrder />} />
-
-      {/* =========================
-          ADMIN ROUTES
-      ========================= */}
-      <Route path="/admin" element={<AdminDashboard />} />
-
-      <Route path="/admin/products" element={<AdminProducts />} />
-
-      <Route path="/admin/add-product" element={<AddProduct />} />
-
+      {/* PROTECTED CUSTOMER ROUTES */}
       <Route
-        path="/admin/edit-product/:id"
-        element={<EditProduct />}
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <Profile />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/checkout"
+        element={
+          <ProtectedRoute>
+            <Checkout />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/order-success"
+        element={
+          <ProtectedRoute>
+            <OrderSuccess />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/orders"
+        element={
+          <ProtectedRoute>
+            <Orders />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/orders/:id"
+        element={
+          <ProtectedRoute>
+            <OrderDetails />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/orders/:id/track"
+        element={
+          <ProtectedRoute>
+            <TrackOrder />
+          </ProtectedRoute>
+        }
       />
 
-      <Route path="/admin/users" element={<AdminUsers />} />
+      {/* ADMIN ROUTES */}
+      <Route
+        path="/admin"
+        element={
+          <AdminRoute>
+            <AdminDashboard />
+          </AdminRoute>
+        }
+      />
+      <Route
+        path="/admin/products"
+        element={
+          <AdminRoute>
+            <AdminProducts />
+          </AdminRoute>
+        }
+      />
+      <Route
+        path="/admin/add-product"
+        element={
+          <AdminRoute>
+            <AddProduct />
+          </AdminRoute>
+        }
+      />
+      <Route
+        path="/admin/edit-product/:id"
+        element={
+          <AdminRoute>
+            <EditProduct />
+          </AdminRoute>
+        }
+      />
+      <Route
+        path="/admin/users"
+        element={
+          <AdminRoute>
+            <AdminUsers />
+          </AdminRoute>
+        }
+      />
+      <Route
+        path="/admin/orders"
+        element={
+          <AdminRoute>
+            <AdminOrders />
+          </AdminRoute>
+        }
+      />
 
-      <Route path="/admin/orders" element={<AdminOrders />} />
-
-      {/* =========================
-          FALLBACK
-      ========================= */}
+      {/* FALLBACK */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
